@@ -10179,7 +10179,7 @@ function applyGameBackup(backup){
  for(const [key,value] of Object.entries(backup.storage))if(key!==gameSaveKey)try{localStorage.setItem(key,value);}catch{}
 }
 function gameBackupSettingsPanel(){
- return '<section class="test-reset-panel game-backup-panel"><h3>セーブの引き継ぎ</h3><p>プレイデータをファイルに保存して、別の端末や公開先へ引き継げます。</p><div><button type="button" data-save-export>セーブを書き出す</button><button type="button" data-save-import-open>セーブを読み込む</button></div><input type="file" accept=".json,application/json" data-save-file hidden><small>読み込み前のデータも、この端末に控えを残します。</small></section>';
+ return '<section class="test-reset-panel game-backup-panel"><h3>セーブの引き継ぎ</h3><p>プレイデータをファイルに保存して、別の端末や公開先へ引き継げます。</p><div><button type="button" data-save-export>セーブを書き出す</button><button type="button" data-save-import-open>セーブを読み込む</button></div><input type="file" accept=".json,application/json" data-save-file hidden><small>読み込み前のデータも、この端末に控えを残します。</small><p><a href="save-migration.html" target="_blank" rel="noopener">旧確認サイトからの引き継ぎ方法</a></p></section>';
 }
 let pendingGameBackup=null;
 root.addEventListener('click',event=>{
