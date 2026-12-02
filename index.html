@@ -31,6 +31,18 @@
 #dragon-ui .settings-panel .test-reset-panel{margin-bottom:14px}
 #dragon-ui .diamond-refill-panel button{background:#36556d;border-color:#8ac9d9}
 #dragon-ui .diamond-refill-panel strong{color:#e2f6ff}
+
+#dragon-ui .good-billy-entry{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0;padding:8px 12px;text-align:left;background:#203740;border:1px solid #b6a66f;border-radius:12px;color:#fff1c7}
+#dragon-ui .good-billy-entry img{width:50px;height:50px;object-fit:contain;flex:none}
+#dragon-ui .good-billy-entry span{min-width:0;flex:1}
+#dragon-ui .good-billy-entry b,#dragon-ui .good-billy-entry small{display:block;overflow-wrap:anywhere}
+#dragon-ui .good-billy-entry b{font-size:14px}#dragon-ui .good-billy-entry small{font-size:11px;color:#c5d9dc;margin-top:3px}
+#dragon-ui .good-billy-entry em{font-size:11px;font-style:normal;color:#8ff6ff;text-shadow:0 0 7px #00d9ff}
+#dragon-ui .kido-story-person.is-good-billy{inset:12% 9% 25%;width:82%;height:63%;animation:good-billy-swim 3s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes good-billy-swim{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+#dragon-ui.ambient-motion-off .kido-story-person.is-good-billy{animation:none}
+@media(prefers-reduced-motion:reduce){#dragon-ui .kido-story-person.is-good-billy{animation:none}}
+
 </style><style>#dragon-ui .art.full{isolation:isolate}
 #dragon-ui .art.full>img{position:relative;z-index:2}
 #dragon-ui .element-fx{position:absolute;inset:-12px -8px;z-index:0;overflow:hidden;pointer-events:none;border-radius:14px}
@@ -3325,6 +3337,7 @@ function kidoGrantFinalRewards(){
  tutorialProgress.kidoRewards.final=true;return true;
 }
 function kidoPortrait(who,mode){
+ if(who==='いいビリー')return goodBillyAssets.full;
  if(mode==='owned'){const key=who==='ライ'?'rai':kidoStoryAllies.find(a=>a.name===who)?.key,u=key&&northOwned(key);if(u)return charAssets[currentCharacterId(u)]?.full;}
  if(who==='ライ')return charAssets['rai-chart-3'].full;
  if(who==='王')return 'assets/kido-chapter/king.webp';
@@ -3344,6 +3357,7 @@ function openKidoScene(key,title,lines,background,onDone,options={}){
   const entry=lines[line],src=kidoPortrait(entry.who,options.portraitMode);scene.dataset.scene=entry.scene||'';
   scene.style.backgroundImage='url("'+(entry.background||background)+'")';
   scene.classList.toggle('is-narration',!entry.who);scene.classList.toggle('is-blackout',!!entry.blackout);
+  portrait.classList.toggle('is-good-billy',entry.who==='いいビリー');
   portrait.hidden=!src;if(src){portrait.src=src;portrait.alt=entry.who;}
   name.textContent=entry.who||'ナレーション';text.textContent=entry.text;
   tutorialProgress.kidoDialog={key,line};persistGrowth();
@@ -3488,7 +3502,7 @@ function northMapScreen(){
  const allowed=northNodeAllowed(node),trial=northShrineTrials.find(t=>t.key===node.id),ally=northOwned(node.ally),icon=ally?charAssets[currentCharacterId(ally)]?.icon:null;
  const requirements=northMissing(node.requirements),name=node.name||trial.name;
  return '<button class="north-map-node '+(allowed?'is-open':'is-locked')+'" data-north-node="'+node.id+'" aria-label="'+name+' '+(status(node)?'CLEAR':allowed?'挑戦可能':'条件不足')+'">'+(icon?'<img src="'+icon+'" alt="">':'')+'<b>'+name+'</b><small>'+(status(node)?'CLEAR':allowed?'OPEN':'条件未達')+'</small></button>';
- }).join('')+'</section><button data-kido-replay>王の間の記録</button><button data-kido-enemies>敵の記録</button>';
+ }).join('')+'</section>'+goodBillyEntry()+'<button data-kido-replay>王の間の記録</button><button data-kido-enemies>敵の記録</button>';
 }
 function northOpenNode(id){
  const node=northMapNodes.find(n=>n.id===id);if(!node||!northCityCleared()||root.querySelector('dialog[open]'))return false;
@@ -3522,6 +3536,44 @@ function openKidoReplay(){
  return openKidoScene('replay-kido-throne','王の間の記録（再鑑賞）',lines,'assets/kido-chapter/throne.webp',()=>{persistGrowth();render();},{allowSkip:true});
 }
 root.addEventListener('click',event=>{const button=event.target.closest('[data-north-node],[data-kido-replay],[data-kido-enemies]');if(!button)return;event.stopImmediatePropagation();if(button.hasAttribute('data-kido-enemies'))openKidoEnemies();else if(button.hasAttribute('data-kido-replay'))openKidoReplay();else northOpenNode(button.dataset.northNode);},true);
+
+// Story companion only: no roster entry, gacha pool, drops or evolution rewards yet.
+const goodBillyAssets={full:'assets/good-billy/good-billy-full-v2.webp',icon:'assets/good-billy/good-billy-icon-v1.webp'};
+const goodBillySceneKey='good-billy-meeting';
+const goodBillyLines=[
+ {text:'北の森へ向かう道。ビビの荷物から、小さな放電音が聞こえた。'},
+ {who:'ビビ',text:'あれ？ お弁当が、ビリビリいっています……。'},
+ {who:'いいビリー',text:'ビリビリー！'},
+ {who:'ライ',text:'わっ！ 黄色い……ウナギ？ 空を泳いでる！'},
+ {who:'ビビ',text:'あなた、お城の庭に迷い込んできた子！ 荷物についてきちゃったのね。'},
+ {who:'ミオ',text:'怖がっているみたい。どこか、痛いところはありませんか？'},
+ {who:'いいビリー',text:'ビリ……ビリリー。'},
+ {who:'ハヤテ',text:'ビリーの仲間に見えるが……群れからはぐれたのか？'},
+ {who:'ビビ',text:'おうちが見つかるまで、そばにいていいのよ。……ひゃっ、髪が！'},
+ {text:'ビビの髪が、静電気でふわりと逆立った。黄色い生き物は申し訳なさそうにヒレを揺らした。'},
+ {who:'ホムラ',text:'あはは！ 悪い子じゃなさそうだね。'},
+ {who:'ビビ',text:'ええ。この子は、いいビリーです。怖がらせないように、ゆっくり進みましょう。'},
+ {who:'いいビリー',text:'ビリビリー！'},
+ {who:'ビビ',text:'わたしも、会いたい人を探しているの。あなたの帰る場所も、一緒に探しましょう。'},
+ {text:'いいビリーは、ビビのそばをくねくねと泳いだ。旅の途中で出会った、小さな相棒。まだ、その不思議な力のことは誰も知らない。'}
+];
+function goodBillyEntry(){
+ if(!northCityCleared())return '';
+ const seen=northProgress().scenes.includes(goodBillySceneKey),continuing=tutorialProgress.kidoDialog?.key===goodBillySceneKey;
+ return '<button type="button" class="good-billy-entry" data-good-billy-story><img src="'+goodBillyAssets.icon+'" alt=""><span><b>ビビの小さな相棒</b><small>'+(continuing?'会話の続き':seen?'いいビリーとの出会いを振り返る':'いいビリーとの出会い')+'</small></span>'+(!seen?'<em>NEW</em>':'')+'</button>';
+}
+function openGoodBillyStory(){
+ if(!northCityCleared()||!homeAccessAllowed()||root.querySelector('dialog[open]'))return false;
+ return openKidoScene(goodBillySceneKey,'ビビの小さな相棒',goodBillyLines,'assets/ui/battle-background-wood.webp',()=>{
+  northProgress().scenes=[...new Set([...northProgress().scenes,goodBillySceneKey])];
+  persistGrowth();render();
+ },{portraitMode:'owned'});
+}
+root.addEventListener('click',event=>{
+ if(!event.target.closest('[data-good-billy-story]'))return;
+ event.stopImmediatePropagation();openGoodBillyStory();
+},true);
+
 
 function normalStoryAt(afterArea){return normalStoryChapters.find(story=>story.afterArea===afterArea);}
 function normalStoryUnlocked(chapter){

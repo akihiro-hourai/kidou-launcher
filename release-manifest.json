@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "source_sha256": "8fe63a31f70ccb144b2be1766f0d2bbf8ce66bfcae8ed465a5d7fdcaac1da420",
-  "asset_count": 906,
-  "asset_bytes": 262461849,
+  "source_sha256": "30e218831ccd9da3527d185bd8d5044bd473fc0e1ad8fae02305e4500a396190",
+  "asset_count": 908,
+  "asset_bytes": 262623237,
   "public_url": "https://akihiro-hourai.github.io/kidou-launcher/",
   "assets": [
     "assets/additions-20261102/monster-6768872c4c6e-full.webp",
@@ -656,6 +656,8 @@
     "assets/evolution-materials-2026-11-03/material-rainbow-ore-light-5.webp",
     "assets/evolution-materials-2026-11-03/material-spellbook-dark-5.webp",
     "assets/fire-reference.webp",
+    "assets/good-billy/good-billy-full-v2.webp",
+    "assets/good-billy/good-billy-icon-v1.webp",
     "assets/jupiter/awakened-full.webp",
     "assets/jupiter/awakened-icon.webp",
     "assets/jupiter/base-full.webp",
