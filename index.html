@@ -43,6 +43,21 @@
 #dragon-ui.ambient-motion-off .kido-story-person.is-good-billy{animation:none}
 @media(prefers-reduced-motion:reduce){#dragon-ui .kido-story-person.is-good-billy{animation:none}}
 
+
+#dragon-ui .star-vale-entry{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:88px;margin:12px 0;padding:12px;overflow:hidden;text-align:left;border:1px solid #b4a36f;border-radius:13px;color:#fff1c4;background:#173a42}
+#dragon-ui .star-vale-entry>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 27%;opacity:.55}
+#dragon-ui .star-vale-entry span,#dragon-ui .star-vale-entry em{position:relative;z-index:1;text-shadow:0 2px 5px #001921}
+#dragon-ui .star-vale-entry span{flex:1}#dragon-ui .star-vale-entry small,#dragon-ui .star-vale-entry b{display:block}#dragon-ui .star-vale-entry small{font-size:10px}#dragon-ui .star-vale-entry b{font-size:18px}#dragon-ui .star-vale-entry em{font-size:11px;font-style:normal;color:#91f9ff}
+#dragon-ui .star-vale-screen{padding:12px;overflow:auto}#dragon-ui .star-vale-screen h2{font-size:16px;margin:0}#dragon-ui .star-vale-screen>.row{gap:6px}#dragon-ui .star-vale-screen>.row button{font-size:11px;padding:7px}
+#dragon-ui .star-vale-hint{font-size:11px;line-height:1.6;text-align:center;color:#e7e4cb;margin:8px 0}
+#dragon-ui .star-vale-map{position:relative;width:100%;aspect-ratio:2/3;min-height:440px;background:url('assets/star-vale/map-v1.webp') center/cover;border-radius:12px;overflow:hidden}
+#dragon-ui .star-vale-pin{position:absolute;transform:translate(-50%,-50%);width:43%;padding:0;background:transparent;border:0;color:#fff7dc;display:grid;justify-items:center;gap:2px;text-align:center;filter:drop-shadow(0 2px 3px #00181c)}
+#dragon-ui .star-vale-pin>span{display:grid;place-items:center;width:45px;height:45px;font-size:26px;color:#ffeb9c;background:#133e4de8;border:2px solid #d7b66b;border-radius:50%}
+#dragon-ui .star-vale-pin img{width:42px;height:42px;object-fit:contain;border-radius:50%}#dragon-ui .star-vale-pin b{max-width:100%;font-size:11px;background:#0a252de0;border-radius:5px;padding:4px 6px}#dragon-ui .star-vale-pin small{font-size:10px;color:#95f5ff;background:#0a252de0;border-radius:4px;padding:2px 5px}
+#dragon-ui .star-vale-pin.is-locked{filter:grayscale(.8) drop-shadow(0 2px 3px #00181c)}#dragon-ui .star-vale-pin.is-locked small{color:#ded7c9}
+#dragon-ui .star-pin-tablet{left:25%;top:54%}#dragon-ui .star-pin-trace{left:76%;top:44%}#dragon-ui .star-pin-gate{left:50%;top:25%}#dragon-ui .star-pin-ending{left:50%;top:9%}
+#dragon-ui .star-vale-actions{display:flex;gap:8px}#dragon-ui .star-vale-actions button{flex:1;font-size:12px}
+
 </style><style>#dragon-ui .art.full{isolation:isolate}
 #dragon-ui .art.full>img{position:relative;z-index:2}
 #dragon-ui .element-fx{position:absolute;inset:-12px -8px;z-index:0;overflow:hidden;pointer-events:none;border-radius:14px}
@@ -1757,7 +1772,7 @@ function render(){
  resetBoxScroll=false;
 }
 
-function renderPage(){stopResearchTimers();root.querySelector('.phone').classList.remove('fire-battle-mode');if(state.page!=='fire-departure')fireDeparture=null;if(state.page!=='party')firePartyEditing=false;closeFireMenu();closeStaminaReview();hideDungeonDrops();questEpoch++;gachaOpeningEpoch++;cancelUfoGesture();root.querySelector('header').inert=false;root.querySelector('nav').inert=false;hidePartySkill();main.classList.remove('home-screen','detail-screen','sheet-detail','enhance-fixed','gacha-screen','catalog-screen','catalog-view','party-fixed','missions-screen','quest-result-screen','fire-departure-screen','fire-battle-screen','fire-clear-exiting','fire-player-hit','gacha-opening-screen','ufo-screen','research-screen','north-map-screen');root.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===(state.page==='gacha'?'ガチャ':'所持キャラ')));if(state.page==='north-map'){northMapScreen();return}if(state.page==='home'){homeScreen();return}if(state.page==='fire-departure'){fireDepartureScreen();const trial=fireDungeon(fireDeparture?.dungeon);if(trial?.northKey&&!northTrialCleared(trial.id))main.insertAdjacentHTML('beforeend','<p class="north-map-hint">初回：専用進化石＋★4進化石を確定入手<br>光誓の試練はライの進化用も含め★4進化石3個</p>');return}if(state.page==='fire-battle'){fireBattleScreen();return}if(state.page==='ufo-research'){ufoResearchScreen();return}if(state.page==='radio-research'){radioResearchScreen();return}if(state.page==='adventure'){adventureScreen();return}if(state.page==='quest-list'){questListScreen();return}if(state.page==='quest-result'){questResultScreen();return}if(state.page==='missions'){missionsScreen();return}if(state.page==='notices'){noticesScreen();return}if(state.page==='catalog'){catalogScreen();return}if(state.page==='catalog-detail'){catalogDetail();return}if(state.page==='settings'){settingsScreen();return}if(state.page==='sell'){saleScreen();return}if(state.page==='gacha-result'){gachaOpeningScreen();return}if(state.page==='gacha'){gachaScreen();return}if(state.page==='detail'){detail();return}if(['enhance','evolve'].includes(state.page)){growthScreen();return}updateMoney();main.innerHTML=tabs();if(state.page==='party'){party();return}let list=units.map((u,i)=>({...u,id:i})).filter(u=>!u.consumed).filter(u=>state.attr==='全属性'||u.attr===state.attr).filter(u=>!state.tag||characterTags(u).includes(state.tag)).filter(u=>!state.readyOnly||recipeStatus(units[u.id]).ready);list=boxMaterialStacks(sortBoxCharacters(list));main.innerHTML+=`<div class="row box-heading"><h2>キャラBOX</h2><details class="box-display" ${state.toolsOpen?'open':''}><summary>表示・ソート ▾</summary><div class="display-dropdown"><b>表示・ソート</b><div class="tools"><select aria-label="並び順" data-sort>${['入手順','属性順','レア度順','レベル順','HP順'].map(x=>`<option ${state.sort===x?'selected':''}>${x}</option>`).join('')}</select><button data-action="order">${state.desc?'↓ 降順':'↑ 昇順'}</button><select aria-label="属性フィルター" data-attr>${['全属性','火','水','木','光','闇'].map(x=>`<option ${state.attr===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="filters"><button data-action="ready-box" class="${state.readyOnly?'selected':''}">進化可能のみ${state.readyOnly?' ✓':''}</button><select aria-label="タグフィルター" data-box-tag><option value="">すべてのタグ</option>${characterTagNames.map(tag=>`<option ${state.tag===tag?'selected':''}>${tag}</option>`).join('')}</select></div></div></details><span class="small">${owned().length} / ${playerLimits().box}体</span></div><div class="grid">${list.map(u=>`<button class="creature ${unlockLevel(u)===5?'box-awakened-max':''}" data-id="${u.id}" aria-label="${u.name} レベル${u.level} レア度${rarityNames[(u.rarity||1)-1]}${u.stackCount?' 所持'+u.stackCount+'体':''}の詳細"><div class="portrait" style="--attribute:${attrStyle[u.attr].color}">${art(u,'icon',true,true)}</div>${u.lock?'<span class="lock">🔒</span>':''}${u.stackCount?`<span class="box-material-count" aria-hidden="true">×${u.stackCount}</span>`:unlockLevel(u)===5?'<span class="unlock-master-badge box-max-star" role="img" aria-label="覚醒MAX（解放度5）"><i>★</i></span>':''}</button>`).join('')}</div>`;}
+function renderPage(){stopResearchTimers();root.querySelector('.phone').classList.remove('fire-battle-mode');if(state.page!=='fire-departure')fireDeparture=null;if(state.page!=='party')firePartyEditing=false;closeFireMenu();closeStaminaReview();hideDungeonDrops();questEpoch++;gachaOpeningEpoch++;cancelUfoGesture();root.querySelector('header').inert=false;root.querySelector('nav').inert=false;hidePartySkill();main.classList.remove('home-screen','detail-screen','sheet-detail','enhance-fixed','gacha-screen','catalog-screen','catalog-view','party-fixed','missions-screen','quest-result-screen','fire-departure-screen','fire-battle-screen','fire-clear-exiting','fire-player-hit','gacha-opening-screen','ufo-screen','research-screen','north-map-screen','star-vale-screen');root.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===(state.page==='gacha'?'ガチャ':'所持キャラ')));if(state.page==='star-vale'){starValeScreen();return}if(state.page==='north-map'){northMapScreen();return}if(state.page==='home'){homeScreen();return}if(state.page==='fire-departure'){fireDepartureScreen();const trial=fireDungeon(fireDeparture?.dungeon);if(trial?.northKey&&!northTrialCleared(trial.id))main.insertAdjacentHTML('beforeend','<p class="north-map-hint">初回：専用進化石＋★4進化石を確定入手<br>光誓の試練はライの進化用も含め★4進化石3個</p>');return}if(state.page==='fire-battle'){fireBattleScreen();return}if(state.page==='ufo-research'){ufoResearchScreen();return}if(state.page==='radio-research'){radioResearchScreen();return}if(state.page==='adventure'){adventureScreen();return}if(state.page==='quest-list'){questListScreen();return}if(state.page==='quest-result'){questResultScreen();return}if(state.page==='missions'){missionsScreen();return}if(state.page==='notices'){noticesScreen();return}if(state.page==='catalog'){catalogScreen();return}if(state.page==='catalog-detail'){catalogDetail();return}if(state.page==='settings'){settingsScreen();return}if(state.page==='sell'){saleScreen();return}if(state.page==='gacha-result'){gachaOpeningScreen();return}if(state.page==='gacha'){gachaScreen();return}if(state.page==='detail'){detail();return}if(['enhance','evolve'].includes(state.page)){growthScreen();return}updateMoney();main.innerHTML=tabs();if(state.page==='party'){party();return}let list=units.map((u,i)=>({...u,id:i})).filter(u=>!u.consumed).filter(u=>state.attr==='全属性'||u.attr===state.attr).filter(u=>!state.tag||characterTags(u).includes(state.tag)).filter(u=>!state.readyOnly||recipeStatus(units[u.id]).ready);list=boxMaterialStacks(sortBoxCharacters(list));main.innerHTML+=`<div class="row box-heading"><h2>キャラBOX</h2><details class="box-display" ${state.toolsOpen?'open':''}><summary>表示・ソート ▾</summary><div class="display-dropdown"><b>表示・ソート</b><div class="tools"><select aria-label="並び順" data-sort>${['入手順','属性順','レア度順','レベル順','HP順'].map(x=>`<option ${state.sort===x?'selected':''}>${x}</option>`).join('')}</select><button data-action="order">${state.desc?'↓ 降順':'↑ 昇順'}</button><select aria-label="属性フィルター" data-attr>${['全属性','火','水','木','光','闇'].map(x=>`<option ${state.attr===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="filters"><button data-action="ready-box" class="${state.readyOnly?'selected':''}">進化可能のみ${state.readyOnly?' ✓':''}</button><select aria-label="タグフィルター" data-box-tag><option value="">すべてのタグ</option>${characterTagNames.map(tag=>`<option ${state.tag===tag?'selected':''}>${tag}</option>`).join('')}</select></div></div></details><span class="small">${owned().length} / ${playerLimits().box}体</span></div><div class="grid">${list.map(u=>`<button class="creature ${unlockLevel(u)===5?'box-awakened-max':''}" data-id="${u.id}" aria-label="${u.name} レベル${u.level} レア度${rarityNames[(u.rarity||1)-1]}${u.stackCount?' 所持'+u.stackCount+'体':''}の詳細"><div class="portrait" style="--attribute:${attrStyle[u.attr].color}">${art(u,'icon',true,true)}</div>${u.lock?'<span class="lock">🔒</span>':''}${u.stackCount?`<span class="box-material-count" aria-hidden="true">×${u.stackCount}</span>`:unlockLevel(u)===5?'<span class="unlock-master-badge box-max-star" role="img" aria-label="覚醒MAX（解放度5）"><i>★</i></span>':''}</button>`).join('')}</div>`;}
 function detailBase(){main.classList.add('detail-screen');const u=units[state.id];main.innerHTML=`<div class="row"><button data-page="box">‹ BOX</button><span class="small">${u.attr}属性 · コスト ${u.cost}</span><button data-action="lock" aria-label="ロック切替">${u.lock?'🔒 保護中':'🔓 ロック'}</button></div><h2 class="character-heading">${rarityBadge(u)}<span class="character-name">${u.name}</span></h2><div class="chips">${characterTags(u).map(characterTagChip).join('')}</div><div class="hero">${art(u,'full')}</div><div class="row" style="margin-top:12px"><b>Lv.${u.level} <span class="small">/ ${u.maxLevel||50}</span></b><span class="small">次のレベルまで EXP 240</span></div><div class="stats"><div class="stat"><span>HP</span><strong>${u.imported?'未設定':u.hp.toLocaleString()}</strong></div><div class="stat"><span>攻撃力</span><strong>${u.imported?'未設定':u.atk}</strong></div><div class="stat"><span>回復力</span><strong>${u.imported?'未設定':u.heal}</strong></div></div><div class="tabs">${['能力','解放スキル','育成・進化'].map(t=>`<button data-detail="${t}" class="${state.detail===t?'selected':''}">${t}</button>`).join('')}</div><div id="du-detail"></div>`;const panel=main.querySelector('#du-detail');if(u.imported){panel.innerHTML=state.detail==='能力'?'<div class="skill"><b>キャラ設定は仮登録</b><p>リーダー・サブ・固有スキル、各数値は後から設定できます。</p></div>':state.detail==='解放スキル'?'<div class="skill"><b>解放スキル：未設定</b></div>':'<div class="skill"><b>進化段階 '+u.stage+'（仮）</b><p>最大レベル '+u.maxLevel+'<br>進化先・素材・条件は後から設定。</p></div>';return;}if(state.detail==='能力'){panel.innerHTML=`<div class="skill"><b>リーダー｜${u.attr}の加護</b><p>${u.attr}属性の味方のHP・攻撃力を1.5倍。</p></div><div class="skill"><b>サブ｜小さな応援</b><p>${u.attr}属性の味方の攻撃力＋5％。</p></div><div class="skill"><b>固有｜守りの翼</b><p>一定期間、受けるダメージを軽減。<br><span class="small">効果量・期間・再使用条件は未定</span></p></div>`}else if(state.detail==='解放スキル'){panel.innerHTML='<div class="unlock">✓ バインド無効<span>解放済み</span></div><div class="unlock">🔒 毒無効<span>未解放</span></div><button class="primary" data-action="unlock">解放素材・同キャラ配合を確認</button><p class="hint">この例では本人への耐性。味方全体に効く場合は対象を明記。</p>'}else{panel.innerHTML='<h3>育成</h3><div class="actions"><button data-action="grow">経験値素材を使う</button></div><h3>進化</h3><div class="skill"><b>進化先：'+u.attr+'の若竜（仮）</b><p>必要レベル 50 ／ 現在 '+u.level+'<br>必要素材：進化石 2 / 5個</p></div><div class="actions"><button data-action="evolve">進化条件を見る</button></div>'}}
 let partyBook=Array.from({length:10},()=>[null,null,null,null,null]),activeParty=0,partyClipboard=null,partyEdit=null;
 function cleanParty(roster){const seen=new Set();return Array.from({length:5},(_,i)=>{const id=roster?.[i];if(!Number.isInteger(id)||!units[id]||units[id].consumed||units[id].category==='進化素材'||seen.has(id))return null;seen.add(id);return id})}
@@ -2803,10 +2818,12 @@ function recipeStatus(u){const r=recipes[u.formId||u.templateId||u.id];if(!r)ret
 // Provisional quest and player balance. Character EXP will be enabled with combat.
 // Browser-local expedition and radio state, included in the main growth save.
 const researchRoutes=[
+ {id:'star-vale',storyRoute:true,name:'星渡りの観測航路',duration:3*60*60*1000,shards:6,records:3,cost:0,description:'渓谷の航路図が示す観測点へ。古い星門と同じ信号を調べる。'},
  {id:'near',name:'近郊の星屑航路',duration:15*60*1000,shards:1,records:1,cost:0,description:'基地の近くを調査。はじめての航路探索に。'},
  {id:'blue',name:'青い星雲の航路',duration:2*60*60*1000,shards:4,records:2,cost:3,description:'かすかな信号をたどり、星雲の外縁へ。'},
  {id:'deep',name:'遠方の静かな航路',duration:8*60*60*1000,shards:10,records:3,cost:8,description:'長い探索から、多くの記録を持ち帰る。'}
 ];
+function researchRouteAvailable(route,progress){return !route?.storyRoute||(progress??(typeof tutorialProgress==='undefined'?{}:tutorialProgress)).starVale?.routeUnlocked===true;}
 function newUfoResearch(){return {version:1,baseUnlocked:false,helpIntroSeen:false,shards:0,parts:0,records:0,decoded:0,antenna:0,unlocked:['near'],active:null,radio:null,logs:[],lastSeen:0};}
 let ufoResearch=newUfoResearch();
 const researchRadioMessages=[
@@ -2824,9 +2841,9 @@ function restoreUfoResearch(saved){
  for(const key of ['shards','parts','records','decoded'])data[key]=count(value[key]);
  data.records=Math.min(data.records,99);data.antenna=Math.min(3,count(value.antenna));
  data.lastSeen=Number.isSafeInteger(value.lastSeen)&&value.lastSeen>=0?value.lastSeen:0;
- data.unlocked=[...new Set(['near',...(Array.isArray(value.unlocked)?value.unlocked.filter(id=>researchRoutes.some(route=>route.id===id)):[])])];
+ data.unlocked=[...new Set(['near',...(Array.isArray(value.unlocked)?value.unlocked.filter(id=>researchRoutes.some(route=>route.id===id&&researchRouteAvailable(route,saved.tutorialProgress))):[])])];
  const a=value.active,route=researchRoutes.find(route=>route.id===a?.route);
- if(data.baseUnlocked&&route&&data.unlocked.includes(route.id)&&Number.isSafeInteger(a.startedAt)&&a.startedAt>=0&&Number.isSafeInteger(a.finishAt)&&a.finishAt>a.startedAt&&a.finishAt-a.startedAt>=route.duration*.85&&a.finishAt-a.startedAt<=route.duration)
+ if(data.baseUnlocked&&route&&researchRouteAvailable(route,saved.tutorialProgress)&&data.unlocked.includes(route.id)&&Number.isSafeInteger(a.startedAt)&&a.startedAt>=0&&Number.isSafeInteger(a.finishAt)&&a.finishAt>a.startedAt&&a.finishAt-a.startedAt>=route.duration*.85&&a.finishAt-a.startedAt<=route.duration)
   data.active={route:route.id,startedAt:a.startedAt,finishAt:a.finishAt};
  const r=value.radio;
  if(data.baseUnlocked&&data.records>0&&r&&Number.isSafeInteger(r.seed)&&r.seed>=0&&r.seed<=999999&&['tuning','decode'].includes(r.phase)&&Number.isInteger(r.round)&&r.round>=0&&r.round<3&&Number.isInteger(r.misses)&&r.misses>=0&&r.misses<3)
@@ -2838,14 +2855,14 @@ function researchClock(now=Date.now()){return Math.max(ufoResearch.lastSeen,Numb
 function researchStart(id,now=Date.now()){
  if(!ufoResearch.baseUnlocked)return false;
  const route=researchRoutes.find(route=>route.id===id);
- if(!route||ufoResearch.active||!ufoResearch.unlocked.includes(id))return false;
+ if(!route||!researchRouteAvailable(route)||ufoResearch.active||!ufoResearch.unlocked.includes(id))return false;
  now=researchClock(now);ufoResearch.lastSeen=now;
  ufoResearch.active={route:id,startedAt:now,finishAt:now+Math.round(route.duration*(1-ufoResearch.antenna*.05))};return true;
 }
 function researchUnlock(id){
  if(!ufoResearch.baseUnlocked)return false;
  const route=researchRoutes.find(route=>route.id===id);
- if(!route||ufoResearch.unlocked.includes(id)||ufoResearch.shards<route.cost)return false;
+ if(!route||!researchRouteAvailable(route)||ufoResearch.unlocked.includes(id)||ufoResearch.shards<route.cost)return false;
  ufoResearch.shards-=route.cost;ufoResearch.unlocked.push(id);return true;
 }
 function researchClaim(now=Date.now()){
@@ -2906,14 +2923,14 @@ function openResearchHelp(topic='base'){
  const close=event=>{event?.stopPropagation();ufoResearch.helpIntroSeen=true;persistGrowth();d.close();d.remove();};
  d.querySelector('button').onclick=close;d.addEventListener('cancel',event=>{event.preventDefault();close();});root.querySelector('.phone').append(d);d.showModal();return true;
 }
-function researchHeading(title){return '<div class="row research-heading"><h2>'+title+'</h2><div><button type="button" class="research-help-button" data-research-help aria-label="UFO基地の遊び方">？</button><button data-research-back>戻る</button></div></div>'+(northCityCleared()?'<button type="button" class="research-north-return" data-page="north-map">祠MAPへ戻る</button>':'');}
+function researchHeading(title){return '<div class="row research-heading"><h2>'+title+'</h2><div><button type="button" class="research-help-button" data-research-help aria-label="UFO基地の遊び方">？</button><button data-research-back>戻る</button></div></div>'+(researchReturnPage==='star-vale'?'<button type="button" class="research-north-return" data-page="star-vale">渓谷MAPへ戻る</button>':northCityCleared()?'<button type="button" class="research-north-return" data-page="north-map">祠MAPへ戻る</button>':'');}
 function stopResearchTimers(){if(researchTimer)clearInterval(researchTimer);if(researchRaf)cancelAnimationFrame(researchRaf);researchTimer=researchRaf=null;}
 function researchTimeLabel(ms){const seconds=Math.max(0,Math.ceil(ms/1000));return Math.floor(seconds/3600)+'時間 '+String(Math.floor(seconds/60)%60).padStart(2,'0')+'分 '+String(seconds%60).padStart(2,'0')+'秒';}
 function researchCanOpen(){return !fireBattle&&!questResult&&!gachaPresentation;}
 function openResearchPage(page='ufo-research'){
  if(!researchCanOpen()){toast('進行中の戦闘や結果を先に確認してください');return false;}
  if(!ufoResearch.baseUnlocked){toast('北の森の救難信号を調べると解放されます');return false;}
- if(!['ufo-research','radio-research'].includes(state.page))researchReturnPage=state.page==='north-map'?'north-map':state.page==='home'?'home':'adventure';
+ if(!['ufo-research','radio-research'].includes(state.page))researchReturnPage=state.page==='star-vale'?'star-vale':state.page==='north-map'?'north-map':state.page==='home'?'home':'adventure';
  state.page=page;render();return true;
 }
 function researchEntry(){
@@ -2929,7 +2946,7 @@ function ufoResearchScreen(){
  ufoResearch.lastSeen=now;
  main.innerHTML=researchHeading('UFO航路探索')+'<div class="research-sky">'+ufoShipArt()+'<small>星と星の間に残る記録を探しに</small></div>'+researchWallet()+
   (active?'<section class="research-flight"><small>探索中</small><h3>'+route.name+'</h3><div class="research-track" role="progressbar" aria-label="航路探索の進行"><i></i></div><p data-research-time></p><button class="primary" data-research-claim>帰還報酬を受け取る</button><small>UFOの帰還を待ちながら冒険できます。閉じている間も進みます。</small></section>':'<p class="growth-hint">UFOを派遣すると、星図の欠片と未解読の通信記録を持ち帰ります。探索は1隻ずつ、最長8時間です。</p>')+
-  '<div class="research-routes">'+researchRoutes.map(r=>{const unlocked=ufoResearch.unlocked.includes(r.id);return '<section><div class="row"><h3>'+r.name+'</h3><small>'+Math.round(r.duration/60000)+'分</small></div><p>'+r.description+'</p><small>✧ '+r.shards+'個 ／ ▤ '+r.records+'件</small><button type="button" '+(unlocked?'data-research-start="'+r.id+'"':'data-research-unlock="'+r.id+'"')+' '+(unlocked?active?'disabled':'':ufoResearch.shards<r.cost?'disabled':'')+'>'+(unlocked?'この航路へ出発':'星図の欠片 '+r.cost+'個で解放')+'</button></section>';}).join('')+'</div>'+
+  '<div class="research-routes">'+researchRoutes.map(r=>{const available=researchRouteAvailable(r),unlocked=available&&ufoResearch.unlocked.includes(r.id);return '<section><div class="row"><h3>'+r.name+'</h3><small>'+Math.round(r.duration/60000)+'分</small></div><p>'+r.description+'</p><small>✧ '+r.shards+'個 ／ ▤ '+r.records+'件</small><button type="button" '+(unlocked?'data-research-start="'+r.id+'"':'data-research-unlock="'+r.id+'"')+' '+(!available||unlocked&&active||!unlocked&&ufoResearch.shards<r.cost?'disabled':'')+'>'+(!available?'渓谷で航路図を見つけると解放':unlocked?'この航路へ出発':r.storyRoute?'観測航路を登録する':'星図の欠片 '+r.cost+'個で解放')+'</button></section>';}).join('')+'</div>'+
   '<section class="research-upgrade"><h3>基地アンテナ Lv.'+ufoResearch.antenna+'</h3><p>次回出発から、探索時間を'+(ufoResearch.antenna*5)+'％短縮。</p><button data-research-upgrade '+(ufoResearch.antenna>=3||ufoResearch.parts<5?'disabled':'')+'>'+(ufoResearch.antenna>=3?'強化MAX':'通信部品5個で強化（最大15％）')+'</button></section><button class="research-radio-link" data-research-open="radio-research">持ち帰った記録を解読する</button>';
  function update(){if(state.page!=='ufo-research')return;const a=ufoResearch.active;if(!a)return;const left=a.finishAt-researchClock(),progress=Math.max(0,Math.min(1,1-left/(a.finishAt-a.startedAt)));const track=main.querySelector('.research-track');track.setAttribute('aria-valuenow',String(Math.round(progress*100)));track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.querySelector('i').style.width=progress*100+'%';main.querySelector('[data-research-time]').textContent=left>0?'帰還まで '+researchTimeLabel(left):'UFOが帰還しました！';main.querySelector('[data-research-claim]').disabled=left>0;}
  update();if(active)researchTimer=setInterval(update,1000);
@@ -3236,7 +3253,7 @@ function storyUnlockBoxItems() {
   `<div class="story-unlock-panel">${storyUnlockIcon(item)}<p>${item.name} · 所持 ${inventory.items[item.name]}個<br><small>ライ専用の進化素材</small></p></div>`).join('');
  const chapterItems=kidoStoryStones.filter(item=>(inventory.items[item.name]||0)>0).map(item=>`<div class="story-unlock-panel">${storyUnlockIcon(item)}<p>${item.name} · 所持 ${inventory.items[item.name]}個<br><small>専用の進化素材</small></p></div>`).join('');
  const radio=inventory.items['無線機']>0?'<div class="story-unlock-panel"><img class="evo-item-icon" src="assets/kido-chapter/radio.webp" alt=""><p>無線機 · 所持 '+inventory.items['無線機']+'個<br><small>王から預かった通信機。物語用アイテム。</small></p></div>':'';
- return common+evolution+chapterItems+radio+researchItemsForBox()+storyUnlockItems().filter(item => storyUnlockItemCount(item)>0).map(item =>
+ return common+evolution+chapterItems+radio+starValeItemBox()+researchItemsForBox()+storyUnlockItems().filter(item => storyUnlockItemCount(item)>0).map(item =>
   `<div class="story-unlock-panel">${storyUnlockIcon(item)}<p>${item.name} · 所持 ${storyUnlockItemCount(item)}個<br><small>${item.character}の解放スキル画面で使えます。</small></p></div>`
  ).join('');
 }
@@ -3299,7 +3316,7 @@ function questRaidDungeons(){
 }
 function questCategoryHasNew(index){
  const dungeons=[
-  [...normalQuestDungeons.filter(normalCaveUnlocked),...northShrineDungeons.filter(dungeon=>northCityCleared()&&northDepartureAllowed(dungeon))],
+  [...normalQuestDungeons.filter(normalCaveUnlocked),...northShrineDungeons.filter(dungeon=>northCityCleared()&&northDepartureAllowed(dungeon)),...starValeDungeons.filter(dungeon=>starValeAllowed(dungeon.starValeKey))],
   questRaidDungeons(),
   trainingGroups.flatMap(group=>group.tiers.filter(trainingUnlocked))
  ][index];
@@ -3477,7 +3494,7 @@ function northMissing(condition){
  return [condition.key+'を入手'];
 }
 function northNodeAllowed(node){return northCityCleared()&&northConditionMet(node.requirements);}
-function northDepartureAllowed(dungeon){const node=northMapNodes.find(n=>n.id===dungeon?.northKey);return !dungeon?.northKey||!!node&&northNodeAllowed(node);}
+function northDepartureAllowed(dungeon){if(dungeon?.starValeKey)return starValeAllowed(dungeon.starValeKey);const node=northMapNodes.find(n=>n.id===dungeon?.northKey);return !dungeon?.northKey||!!node&&northNodeAllowed(node);}
 function northTrialCleared(id){return id.startsWith('north-trial-')&&northProgress().cleared.includes(id.slice(12));}
 function northGrantTrial(dungeon){
  if(!dungeon?.northKey||northProgress().cleared.includes(dungeon.northKey))return [];
@@ -3502,7 +3519,7 @@ function northMapScreen(){
  const allowed=northNodeAllowed(node),trial=northShrineTrials.find(t=>t.key===node.id),ally=northOwned(node.ally),icon=ally?charAssets[currentCharacterId(ally)]?.icon:null;
  const requirements=northMissing(node.requirements),name=node.name||trial.name;
  return '<button class="north-map-node '+(allowed?'is-open':'is-locked')+'" data-north-node="'+node.id+'" aria-label="'+name+' '+(status(node)?'CLEAR':allowed?'挑戦可能':'条件不足')+'">'+(icon?'<img src="'+icon+'" alt="">':'')+'<b>'+name+'</b><small>'+(status(node)?'CLEAR':allowed?'OPEN':'条件未達')+'</small></button>';
- }).join('')+'</section>'+goodBillyEntry()+'<button data-kido-replay>王の間の記録</button><button data-kido-enemies>敵の記録</button>';
+ }).join('')+'</section>'+goodBillyEntry()+starValeEntry()+'<button data-kido-replay>王の間の記録</button><button data-kido-enemies>敵の記録</button>';
 }
 function northOpenNode(id){
  const node=northMapNodes.find(n=>n.id===id);if(!node||!northCityCleared()||root.querySelector('dialog[open]'))return false;
@@ -3785,7 +3802,7 @@ function technicalUnlockNotice(result){
  const end=normalAreas.indexOf(area)+1,start=end-technicalAreaBatchSize+1;
  return `<section class="quest-technical-unlock"><strong>エリア${start}〜${end}のテクニカルダンジョン追加！</strong><p>敵がスキルを使ってくるぞ。エリアバナーの「テクニカルに挑戦」で切り替えよう。</p></section>`;
 }
-function questResultScreen(){if(!questResult){state.page='adventure';adventureScreen();return}updateMoney();questNavigation();root.querySelector('header').inert=true;root.querySelector('nav').inert=true;main.classList.add('quest-result-screen');const r=questResult,epoch=questEpoch;main.innerHTML=`<section class="quest-clear" data-quest-finish><div class="clear-rays" aria-hidden="true"></div><h2>RESULT<span>クリア報酬</span></h2><p class="clear-dungeon">${r.dungeonName||(r.dungeon===caveDungeon.id?caveDungeon.name:trainingDungeon.name)}</p><section class="quest-drops"><h3>ドロップモンスター</h3><div class="quest-drop-row">${r.drops.map((drop,i)=>{const u=units.find(v=>v.id===drop.ownedId);return `<div class="quest-drop" data-drop="${i}"><span class="quest-egg egg-rank-${u?.rarity||1}" aria-label="ドロップの玉"></span><span class="quest-monster creature"><span class="portrait" style="--attribute:${u?attrStyle[u.attr].color:'#fff'}">${u?art(u,'icon'):''}</span><small>${u?'★'.repeat(u.rarity):''}</small></span>${drop.isNew?'<b class="quest-drop-new">NEW</b>':''}</div>`}).join('')||'<p class="quest-no-drops">今回はドロップなし</p>'}</div></section><section class="quest-exp-panel quest-pending">${r.playerExpMultiplier>1?'<small>リーダースキル：プレイヤー経験値 ×'+r.playerExpMultiplier+'</small>':''}<h3>プレイヤー経験値 <b>＋<span data-result-exp>0</span> EXP</b></h3><div class="quest-level"><strong data-result-level>Lv.${r.before.level}</strong><span>次のLv.まで <b data-result-remaining>${playerNeed(r.before.level)-r.before.exp}</b> EXP</span></div><div class="quest-exp-track"><i style="width:${r.before.exp/playerNeed(r.before.level)*100}%"></i></div><small data-result-progress>${r.before.exp} / ${playerNeed(r.before.level)} EXP</small><div class="quest-level-up" aria-live="polite"></div></section><section class="quest-money-panel quest-pending"><h3>獲得コイン</h3><strong>＋<span data-result-money>0</span> G</strong><small>所持金 <span data-result-total>${(r.moneyAfter-r.money).toLocaleString()}</span> G</small></section>${questSpecialRewards(r)}${r.northRewards?.length?'<section class="quest-technical-unlock"><strong>初回報酬</strong><p>'+r.northRewards.join('・')+'</p><small>専用進化石と★4進化石を使い、キャラBOXで進化できます。</small></section>':''}${technicalUnlockNotice(r)}<button class="quest-result-return" disabled>結果を表示中…</button></section>`;main.scrollTop=0;playQuestResult(r,epoch)}
+function questResultScreen(){if(!questResult){state.page='adventure';adventureScreen();return}updateMoney();questNavigation();root.querySelector('header').inert=true;root.querySelector('nav').inert=true;main.classList.add('quest-result-screen');const r=questResult,epoch=questEpoch;main.innerHTML=`<section class="quest-clear" data-quest-finish><div class="clear-rays" aria-hidden="true"></div><h2>RESULT<span>クリア報酬</span></h2><p class="clear-dungeon">${r.dungeonName||(r.dungeon===caveDungeon.id?caveDungeon.name:trainingDungeon.name)}</p><section class="quest-drops"><h3>ドロップモンスター</h3><div class="quest-drop-row">${r.drops.map((drop,i)=>{const u=units.find(v=>v.id===drop.ownedId);return `<div class="quest-drop" data-drop="${i}"><span class="quest-egg egg-rank-${u?.rarity||1}" aria-label="ドロップの玉"></span><span class="quest-monster creature"><span class="portrait" style="--attribute:${u?attrStyle[u.attr].color:'#fff'}">${u?art(u,'icon'):''}</span><small>${u?'★'.repeat(u.rarity):''}</small></span>${drop.isNew?'<b class="quest-drop-new">NEW</b>':''}</div>`}).join('')||'<p class="quest-no-drops">今回はドロップなし</p>'}</div></section><section class="quest-exp-panel quest-pending">${r.playerExpMultiplier>1?'<small>リーダースキル：プレイヤー経験値 ×'+r.playerExpMultiplier+'</small>':''}<h3>プレイヤー経験値 <b>＋<span data-result-exp>0</span> EXP</b></h3><div class="quest-level"><strong data-result-level>Lv.${r.before.level}</strong><span>次のLv.まで <b data-result-remaining>${playerNeed(r.before.level)-r.before.exp}</b> EXP</span></div><div class="quest-exp-track"><i style="width:${r.before.exp/playerNeed(r.before.level)*100}%"></i></div><small data-result-progress>${r.before.exp} / ${playerNeed(r.before.level)} EXP</small><div class="quest-level-up" aria-live="polite"></div></section><section class="quest-money-panel quest-pending"><h3>獲得コイン</h3><strong>＋<span data-result-money>0</span> G</strong><small>所持金 <span data-result-total>${(r.moneyAfter-r.money).toLocaleString()}</span> G</small></section>${questSpecialRewards(r)}${r.starValeRewards?.length?'<section class="quest-technical-unlock"><strong>渓谷の痕跡を入手</strong><p>'+r.starValeRewards.join('・')+'</p><small>星門を開く物語用アイテム。消費しません。</small></section>':''}${r.northRewards?.length?'<section class="quest-technical-unlock"><strong>初回報酬</strong><p>'+r.northRewards.join('・')+'</p><small>専用進化石と★4進化石を使い、キャラBOXで進化できます。</small></section>':''}${technicalUnlockNotice(r)}<button class="quest-result-return" disabled>結果を表示中…</button></section>`;main.scrollTop=0;playQuestResult(r,epoch)}
 async function playQuestResult(r,epoch){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,wait=ms=>questWait(reduced?0:ms,epoch);for(let i=0;i<r.drops.length;i++){if(!await wait(350))return;const drop=main.querySelector(`[data-drop="${i}"]`);drop?.classList.add('cracking');if(!await wait(240))return;const reward=r.drops[i];if(reward.isNew&&!reward.revealed){await playQuestCharacterReveal(reward,i,epoch);if(epoch!==questEpoch)return}drop?.classList.add('opened')}if(!await wait(250))return;main.querySelector('.quest-exp-panel').classList.remove('quest-pending');let level=r.before.level,exp=r.before.exp,gained=0,remaining=r.exp;const draw=value=>{main.querySelector('[data-result-exp]').textContent=gained+value;main.querySelector('[data-result-level]').textContent='Lv.'+level;main.querySelector('[data-result-remaining]').textContent=playerNeed(level)-exp-value;main.querySelector('[data-result-progress]').textContent=(exp+value)+' / '+playerNeed(level)+' EXP';main.querySelector('.quest-exp-track>i').style.width=((exp+value)/playerNeed(level)*100)+'%'};while(remaining>0){const take=Math.min(remaining,playerNeed(level)-exp);if(!await questCount(0,take,reduced?0:700,draw,epoch,'expCount'))return;remaining-=take;gained+=take;exp+=take;if(exp===playerNeed(level)){if(!await wait(150))return;level++;exp=0;const box=main.querySelector('.quest-exp-panel'),fx=main.querySelector('.quest-level-up'),limits=playerLimits(level);box.classList.remove('rank-up');void box.offsetWidth;box.classList.add('rank-up');playGameSfx('playerLevel');fx.innerHTML=`<b>LEVEL UP! Lv.${level}</b><small>コスト ${limits.cost} ／ BOX ${limits.box} ／ スタミナ ${limits.stamina}（全回復）</small>`;draw(0);if(!await wait(1000))return}}main.querySelector('.quest-money-panel').classList.remove('quest-pending');if(!await questCount(0,r.money,reduced?0:800,n=>{main.querySelector('[data-result-money]').textContent=n.toLocaleString();main.querySelector('[data-result-total]').textContent=(r.moneyAfter-r.money+n).toLocaleString()},epoch,'moneyCount'))return;if(!await wait(250))return;const page=main.querySelector('.quest-clear'),firstClear=page.querySelector('.quest-first-clear');if(firstClear){firstClear.hidden=false;firstClear.classList.add('is-revealed');firstClear.scrollIntoView({block:'nearest'});if(!await wait(900))return}page.classList.add('result-ready');const b=page.querySelector('.quest-result-return');b.disabled=false;b.textContent='画面をタップしてダンジョン一覧へ';updateMoney()}
 function finishQuestResult(){
  if(!questResult||!main.querySelector('.quest-clear.result-ready'))return;
@@ -3796,6 +3813,7 @@ function finishQuestResult(){
  const story=areaBoundary?normalStoryAt(areaIndex+1):null;
  const nextArea=areaBoundary?normalAreas[areaIndex+1]:null;
  questResult=null;persistGrowth();
+ if(dungeon.startsWith('star-vale-')){state.page='star-vale';render();return;}
  if(dungeon.startsWith('north-trial-')){state.page='north-map';render();return;}
  questCategory=fireQuestCategory(dungeon);
  if(questCategory===2)trainingGroup=trainingGroupFor(trainingStage(dungeon)).key;
@@ -5505,6 +5523,122 @@ const northShrineDungeons=northShrineTrials.map((trial,index)=>({
  stages:[{pool:['enemy-kido-slash-gear','enemy-kido-sensor-bit'],hp:1300,min:2,max:2,fixedOrder:true},{pool:['enemy-kido-scrap-hauler'],hp:1800,min:1,max:1},{pool:[trial.boss],hp:3000+index*300,min:1,max:1,boss:true}]
 }));
 
+// Chapter 2: branching normal battles share the common combat and save pipeline.
+const starValeAssets={map:'assets/star-vale/map-v1.webp',arena:'assets/star-vale/observatory-v1.webp',boss:'assets/star-vale/asterion-full-v1.webp',icon:'assets/star-vale/asterion-icon-v1.webp'};
+const starValeBossId='enemy-star-vale-asterion';
+charAssets[starValeBossId]={full:starValeAssets.boss,icon:starValeAssets.icon};
+evolutionForms.set(starValeBossId,{id:starValeBossId,assetKey:starValeBossId,name:'星門の守護者アステリオン',attr:'光',rarity:5,level:1,maxLevel:1,hp:0,atk:0,heal:0,cost:0,tags:['精霊・幻獣・水棲','怪力'],placement:{width:96,height:88},category:'敵専用',series:'星渡りの渓谷・敵専用',enemyOnly:true,acquisitionType:'enemy-only'});
+const starValeItems=[
+ {key:'tablet',name:'星碑の写し',description:'星草の小径で見つけた古い碑文。門の左の台座に対応する。'},
+ {key:'trace',name:'青い放電の痕跡',description:'流星の架け橋に残っていた小さな光。門の右の台座に対応する。'},
+ {key:'chart',name:'星渡りの航路図',description:'観測遺跡で復元した星図。UFOの新しい航路の手がかり。'}
+];
+const starValeDungeons=[
+ {id:'star-vale-tablet',starValeKey:'tablet',name:'星渡りの渓谷・星草の小径',boardTheme:'wood',staminaCost:16,playerExp:370,money:340,dropSlots:3,arenaImage:'assets/ui/battle-background-wood.webp',stages:[{pool:['monster-c70fe95c038f','monster-edbceed8e2e8'],min:1,max:2,hp:1900,damage:20},{pool:['monster-c70fe95c038f'],min:1,max:1,hp:2200,damage:23},{pool:['monster-c70fe95c038f'],min:1,max:1,hp:2800,damage:29,boss:true}]},
+ {id:'star-vale-trace',starValeKey:'trace',name:'星渡りの渓谷・流星の架け橋',boardTheme:'water',staminaCost:16,playerExp:370,money:340,dropSlots:3,arenaImage:'assets/north-shrine/water-trial-background.webp',stages:[{pool:['monster-6e44e1aeedf5','monster-edbceed8e2e8'],min:1,max:2,hp:1900,damage:20},{pool:['monster-1e3dabb8f993'],min:1,max:1,hp:2200,damage:23},{pool:['monster-6e44e1aeedf5'],min:1,max:1,hp:2800,damage:29,boss:true}]},
+ {id:'star-vale-gate',starValeKey:'gate',name:'星渡りの渓谷・星門の観測遺跡',boardTheme:'light',staminaCost:20,playerExp:520,money:500,dropSlots:2,arenaImage:starValeAssets.arena,stages:[{pool:['monster-edbceed8e2e8','monster-1e3dabb8f993'],min:2,max:2,fixedOrder:true,hp:2400,damage:24},{pool:['monster-edbceed8e2e8'],min:1,max:1,hp:2800,damage:29},{pool:[starValeBossId],min:1,max:1,hp:4400,damage:38,attackEvery:3,boss:true}]}
+];
+function starValeProgress(){
+ const p=tutorialProgress.starVale??={};
+ for(const key of ['cleared','scenes','obtained'])if(!Array.isArray(p[key]))p[key]=[];
+ return p;
+}
+function starValeAccessible(){return northCityCleared()&&northProgress().scenes.includes('beyond')&&northNodeAllowed(northMapNodes.find(n=>n.id==='beyond'));}
+function starValeHas(key){const item=starValeItems.find(i=>i.key===key);return !!item&&(starValeProgress().obtained.includes(key)||(inventory.items[item.name]||0)>0);}
+function starValeAllowed(key){return starValeAccessible()&&(key!=='gate'||['tablet','trace'].every(id=>starValeProgress().cleared.includes(id)&&starValeHas(id)));}
+function starValeCleared(id){return starValeDungeons.some(d=>d.id===id&&starValeProgress().cleared.includes(d.starValeKey));}
+function starValeMissing(key){if(!starValeAccessible())return ['5人を★4以上に進化','祠の奥「星の道標」を読む'];return key==='gate'?['tablet','trace'].filter(id=>!starValeProgress().cleared.includes(id)||!starValeHas(id)).map(id=>starValeDungeons.find(d=>d.starValeKey===id).name.split('・').at(-1)+'をCLEARし、痕跡を入手'):[];}
+function starValeGrant(dungeon){
+ if(!dungeon?.starValeKey||starValeProgress().cleared.includes(dungeon.starValeKey))return [];
+ const p=starValeProgress(),key=dungeon.starValeKey;p.cleared.push(key);
+ const item=starValeItems.find(i=>i.key===key);if(!item)return [];
+ inventory.items[item.name]=(inventory.items[item.name]||0)+1;
+ if(!p.obtained.includes(key))p.obtained.push(key);return [item.name];
+}
+function starValeUnlockRoute(){
+ const p=starValeProgress();if(!starValeAccessible()||!p.cleared.includes('gate'))return false;
+ const item=starValeItems.find(i=>i.key==='chart');
+ if(!p.routeUnlocked){inventory.items[item.name]=(inventory.items[item.name]||0)+1;p.obtained.push('chart');p.routeUnlocked=true;}
+ if(!ufoResearch.unlocked.includes('star-vale'))ufoResearch.unlocked.push('star-vale');
+ return true;
+}
+function starValeEntry(){
+ if(!starValeAccessible())return '';
+ return '<button type="button" class="star-vale-entry" data-star-map><img src="'+starValeAssets.map+'" alt=""><span><small>星の道標が指す、その先へ</small><b>星渡りの渓谷 MAP</b></span>'+(!starValeProgress().routeUnlocked?'<em>NEW</em>':'')+'</button>';
+}
+function starValeItemBox(){return starValeItems.filter(i=>(inventory.items[i.name]||0)>0).map(i=>'<div class="story-unlock-panel"><img class="evo-item-icon" src="'+starValeAssets.icon+'" alt=""><p>'+i.name+' · 所持 '+inventory.items[i.name]+'個<br><small>物語用・消費しない<br>'+i.description+'</small></p></div>').join('');}
+const starValeIntroLines=[
+ {who:'ライ',text:'星の地図が指していたのは、この渓谷だね。'},
+ {who:'いいビリー',text:'ビリビリー！'},
+ {who:'ビビ',text:'待って、ビリー！ ……道が二つ。ええと、地図の上下はこれで……。'},
+ {who:'ハヤテ',text:'逆だぞ。左は石碑、右は橋の上の観測所だ。どちらからでも行けそうだな。'},
+ {who:'ビビ',text:'こほん。では、足元に気をつけて。二つの道で、門を開く手がかりを探しましょう。'},
+ {text:'星渡りの渓谷。二つの道を好きな順で進み、痕跡を集めると観測遺跡への門が開く。'}
+];
+const starValeEndingLines=[
+ {text:'守護者は拳を下ろした。戦う相手ではなく、ここに来る者の心を確かめていたようだ。'},
+ {who:'いいビリー',text:'ビリ……ビリリー！'},
+ {text:'ビリーの小さな光に応え、壊れていた観測盤が静かに点灯した。'},
+ {who:'ビビ',text:'この刻み目……二つの小さな光。姉とわたしが、手紙に描いていた印です。'},
+ {who:'ミオ',text:'新しい傷のように見えます。どなたかが、ここを通ったのかもしれませんね。'},
+ {who:'ビビ',text:'姉だと決めつけることはできません。でも、確かめたい。……今度こそ、見失いたくないんです。'},
+ {who:'ライ',text:'うん。一緒に探そう。この星図も、先へ進む手がかりになりそうだよ。'},
+ {who:'ハヤテ',text:'UFOの受信機と同じ並びだ。空に向けて、道を示す装置だったのか。'},
+ {text:'星渡りの航路図を記録した。UFO基地に「星渡りの観測航路」が開く。'},
+ {who:'ホムラ',text:'ほら、対岸にもビリーと似た光が！ ……あ、消えちゃった。'},
+ {who:'いいビリー',text:'ビリビリー！'},
+ {who:'ビビ',text:'あなたも、会いたい相手がいるのね。焦らず、一緒に行きましょう。'},
+ {text:'小さな光は、渓谷のさらに北へと続いていた。その先の集落のことは、まだ誰も知らない。'}
+];
+function starValeScene(key,title,lines,onDone){
+ return openKidoScene('star-vale-'+key,title,lines,starValeAssets.arena,()=>{
+  if(!starValeProgress().scenes.includes(key))starValeProgress().scenes.push(key);
+  onDone?.();persistGrowth();state.page='star-vale';render();
+ },{portraitMode:'owned'});
+}
+function openStarValeMap(){
+ if(!homeAccessAllowed()||root.querySelector('dialog[open]'))return false;
+ if(!starValeAccessible()){toast('5人の進化と「星の道標」を確認してください');return false;}
+ state.page='star-vale';render();
+ const key=tutorialProgress.kidoDialog?.key;
+ if(key==='star-vale-ending')return openStarValeEnding();
+ if(key?.startsWith('star-vale-node-'))return openStarValeNode(key.slice('star-vale-node-'.length));
+ if(!starValeProgress().scenes.includes('intro')){
+  const met=northProgress().scenes.includes(goodBillySceneKey);
+  return starValeScene('intro','星の道標の先へ',[...(!met?goodBillyLines:[]),...starValeIntroLines],()=>{if(!met)northProgress().scenes.push(goodBillySceneKey);});
+ }
+ return true;
+}
+function openStarValeEnding(){
+ if(!starValeAccessible()||!starValeProgress().cleared.includes('gate')||!homeAccessAllowed()||root.querySelector('dialog[open]'))return false;
+ return starValeScene('ending','二つの小さな光',starValeEndingLines,()=>starValeUnlockRoute());
+}
+function openStarValeNode(key){
+ if(!homeAccessAllowed()||root.querySelector('dialog[open]'))return false;
+ const d=starValeDungeons.find(d=>d.starValeKey===key);if(!d)return false;
+ if(!starValeAllowed(key)){const dialog=document.createElement('dialog');dialog.className='north-condition-dialog';dialog.setAttribute('aria-label','渓谷の解放条件');dialog.innerHTML='<h3>星門を開くには</h3><p>'+starValeMissing(key).join('<br>')+'</p><form method="dialog"><button>戻る</button></form>';dialog.addEventListener('click',e=>e.stopPropagation());dialog.addEventListener('close',()=>dialog.remove());root.querySelector('.phone').append(dialog);dialog.showModal();return false;}
+ return openFireDeparture(d.id);
+}
+function starValeScreen(){
+ if(!starValeAccessible()){state.page='north-map';northMapScreen();return;}
+ updateMoney();questNavigation();main.classList.add('star-vale-screen');const p=starValeProgress();
+ main.innerHTML='<div class="row"><button data-page="north-map">祠MAPへ戻る</button><h2>星渡りの渓谷</h2><button data-star-help aria-label="渓谷の進め方">？</button></div><p class="star-vale-hint">二つの道から、好きな順で。痕跡を集めて星門へ。</p><section class="star-vale-map" aria-label="星渡りの渓谷マップ">'+starValeDungeons.map(d=>{
+ const key=d.starValeKey,cleared=starValeCleared(d.id),allowed=starValeAllowed(key),isNew=allowed&&!cleared&&!visitedDungeons.has(d.id);
+ return '<button class="star-vale-pin star-pin-'+key+(allowed?' is-open':' is-locked')+'" data-star-node="'+key+'" aria-label="'+d.name+' '+(cleared?'CLEAR':allowed?'挑戦可能':'条件不足')+'"><span>'+(key==='gate'?'<img src="'+starValeAssets.icon+'" alt="">':key==='tablet'?'✧':'⌁')+'</span><b>'+d.name.split('・').at(-1)+'</b><small>'+(cleared?'CLEAR':isNew?'NEW':allowed?'OPEN':'条件未達')+'</small></button>';
+ }).join('')+(p.cleared.includes('gate')?'<button class="star-vale-pin star-pin-ending is-open" data-star-ending><span>✦</span><b>二つの小さな光</b><small>'+(p.routeUnlocked?'再鑑賞':'NEW')+'</small></button>':'')+'</section><p class="star-vale-hint">星碑の写し '+(starValeHas('tablet')?'1':'0')+'/1　青い放電の痕跡 '+(starValeHas('trace')?'1':'0')+'/1</p><div class="star-vale-actions"><button data-star-intro>渓谷の記録</button><button data-star-research>UFO航路探索</button></div>'+(p.routeUnlocked?'<p class="star-vale-hint">星渡りの観測航路が解放されています。</p>':'');
+ main.scrollTop=0;
+}
+root.addEventListener('click',event=>{
+ const b=event.target.closest('[data-star-map],[data-star-node],[data-star-ending],[data-star-intro],[data-star-research],[data-star-help]');if(!b)return;event.stopImmediatePropagation();
+ if(b.hasAttribute('data-star-map')){openStarValeMap();return;}
+ if(state.page!=='star-vale'||!starValeAccessible()||!homeAccessAllowed()||root.querySelector('dialog[open]'))return;
+ if(b.hasAttribute('data-star-node'))openStarValeNode(b.dataset.starNode);
+ else if(b.hasAttribute('data-star-ending'))openStarValeEnding();
+ else if(b.hasAttribute('data-star-intro'))starValeScene('intro','星の道標の先へ',starValeIntroLines);
+ else if(b.hasAttribute('data-star-research')){if(!ufoResearch.baseUnlocked)toast('祠MAPの「北の森・救難信号」でUFO基地を解放できます');else openResearchPage('ufo-research');}
+ else {const d=document.createElement('dialog');d.className='north-condition-dialog';d.setAttribute('aria-label','渓谷の進め方');d.innerHTML='<h3>星渡りの渓谷</h3><p>① 二つの道を好きな順でCLEAR<br>② 集めた痕跡で星門を開く<br>③ 守護者を倒し「二つの小さな光」を読む</p><small>航路図でUFOの新航路が解放。物語用の痕跡は消費しません。</small><form method="dialog"><button>戻る</button></form>';d.addEventListener('click',e=>e.stopPropagation());d.addEventListener('close',()=>d.remove());root.querySelector('.phone').append(d);d.showModal();}
+},true);
+
 const fireRaidDungeon={
  id:'event-fire-raid',kind:'raid',name:'ファイアドラゴン降臨',boardTheme:'fire',staminaCost:20,playerExp:180,money:120,characterExp:0,dropSlots:5,
  stages:[
@@ -5659,6 +5793,7 @@ function evolutionExtremeDungeon(tier){
  ]};
 }
 function fireDungeon(id=fireBattle?.dungeon||fireDeparture?.dungeon||fireIntroDungeon.id,stageCount=null){
+ const valley=starValeDungeons.find(d=>d.id===id);if(valley)return valley;
  const north=northShrineDungeons.find(d=>d.id===id);if(north)return north;
  const cave=normalQuestDungeons.find(dungeon=>dungeon.id===id);if(cave)return cave;
  if(id==='normal-fire-tutorial'||id==='technical-fire-tutorial')return tutorialDungeons[Number(id==='technical-fire-tutorial')];
@@ -6892,6 +7027,7 @@ function fireApplyContactHazard(battle,kind){
 }
 function fireScaledAmount(value,rate=.1){return value?Math.max(1,Math.round(value*rate)):0}
 function fireBalancedEnemyStats(enemy,dungeon,stage,index){
+ if(dungeon.starValeKey)return {hp:Math.round(stage.hp*.34),defense:0,damage:stage.damage};
  if(stage.legacyBalance&&!stage.pool.includes(enemy.templateId))stage={...stage,...stage.legacyBalance};
  const stats=fireEnemyPhaseStats(enemy,stage);
  const form=evolutionForms.get(enemy.templateId);
@@ -7935,7 +8071,7 @@ function completeFireIntro(){
   if(firstClearDiamonds&&!Number.isSafeInteger(inventory.diamonds+firstClearDiamonds))return false;
   const result={id:b.id,dungeon:dungeon.id,dungeonName:dungeon.name,unlockNext,drops,memberIds:b.members.filter(m=>m.id!=='subleader:'+b.subleaderFormId).map(m=>m.id),characterExp:0,before,after:{...after},exp:b.exp,baseExp:dungeon.playerExp,playerExpMultiplier:b.expMultiplier,money,moneyAfter,staminaCost:dungeon.staminaCost,firstClearDiamonds};
   if(firstClearDiamonds)inventory.diamonds+=firstClearDiamonds;
-  result.northRewards=northGrantTrial(dungeon);units.push(...awards);if(tier)trainingCleared.add(tier.id);if(normalQuestDungeons.includes(dungeon))normalCleared.add(dungeon.id);if(dungeon.kind==='raid')clearedRaids.add(dungeon.id);player=after;inventory.money=moneyAfter;questResult=result;fireBattle=null;stopFireAlarm();closeFireMenu();persistGrowth();
+  result.northRewards=northGrantTrial(dungeon);result.starValeRewards=starValeGrant(dungeon);units.push(...awards);if(tier)trainingCleared.add(tier.id);if(normalQuestDungeons.includes(dungeon))normalCleared.add(dungeon.id);if(dungeon.kind==='raid')clearedRaids.add(dungeon.id);player=after;inventory.money=moneyAfter;questResult=result;fireBattle=null;stopFireAlarm();closeFireMenu();persistGrowth();
   state.page='quest-result';render();
   return true;
  }catch{toast('報酬の設定を確認してください');return false}
@@ -7986,7 +8122,7 @@ function fireRenderLoot(b,leadIn){
 }
 let fireLastVisualTurn=null;
 function dungeonCleared(id){
- return northTrialCleared(id)||normalCleared.has(id)||trainingCleared.has(id)||clearedRaids.has(id);
+ return starValeCleared(id)||northTrialCleared(id)||normalCleared.has(id)||trainingCleared.has(id)||clearedRaids.has(id);
 }
 function dungeonIsNew(id){return !visitedDungeons.has(id)&&!dungeonCleared(id)}
 function dungeonProgressBadge(id){
@@ -9270,7 +9406,7 @@ function fireDepartureScreen(){if(!fireDeparture){state.page='quest-list';questC
  const pickerOpen=fireDeparture.subleaderOpen;
  const confirmOpen=fireDeparture.confirmWithoutSubleader;
  const overlayOpen=pickerOpen||confirmOpen;
- main.innerHTML=`<div class="row"${overlayOpen?' inert':''}><h2>潜入パーティー</h2><button data-fire-depart-cancel>${dungeon.northKey?'祠MAPへ戻る':'戻る'}</button></div><section class="fire-depart-card"${overlayOpen?' inert':''}><small>${dungeon.kind==='training'?'TRAINING':'FIRE'} · ${dungeon.stages.length} STAGES</small><h3>${dungeon.name}</h3>${dungeon.id==='normal-kido-castle-upper'&&!normalCleared.has(dungeon.id)?'<p class="kido-fixed-notice">初回の王の間はストーリー編成で共闘。<br>ライ・ホムラ・ミオ・ハヤテ／サブリーダー：ビビ</p>':''}<p>必要スタミナ <b>${dungeon.staminaCost}</b>　所持 ${player.stamina}</p><label>使用するパーティー<select data-fire-party-select aria-label="潜入するパーティー">${partyBook.map((_,i)=>`<option value="${i}" ${index===i?'selected':''}>${partyName(i)}</option>`).join('')}</select></label><div class="fire-depart-members">${roster.map((id,i)=>{const u=id===null?null:units[id];return `<span class="creature"><span class="portrait" style="--attribute:${u?attrStyle[u.attr].color:'#5d7280'}">${u?art(u,'icon'):'＋'}</span><small>${i===0?'リーダー':'サブ'}</small><b>${u?u.name:'未編成'}</b></span>`}).join('')}<button class="creature" type="button" data-fire-subleader-open aria-label="サブリーダーを選択${subleader?'。現在は'+fireText(subleader.name):''}" aria-expanded="${!!fireDeparture.subleaderOpen}"><span class="portrait">${subleader?art(subleader,'icon'):'＋'}</span><small>サブリーダー</small><b>${subleader?fireText(subleader.name):'未選択'}</b></button></div><p>コスト ${totals.cost} / ${playerLimits().cost}　HP ${firePartyMaxHp(roster,subleader).toLocaleString()}</p>${leader?`<div class="fire-depart-leader"><b>${fireConfiguredLeaderSkill(leader).name}</b><p>${fireConfiguredLeaderSkill(leader).effect}</p></div>`:'<p>リーダーを設定してください。</p>'}${dungeon.kind==='training'?'<p>高防御の敵が出現。通常攻撃は各キャラ最低1ダメージ。</p>':''}<button data-fire-depart-edit>このパーティーを編成</button></section><section class="fire-depart-confirm"${overlayOpen?' inert':''}><h3>このパーティーで潜入しますか？</h3><p>出発するとスタミナを${dungeon.staminaCost}消費します。</p>${player.stamina<dungeon.staminaCost?'<p>スタミナが不足しています。 <button data-stamina-recover>回復する</button></p>':''}${totals.cost>playerLimits().cost?'<p>編成コストが上限を超えています。</p>':''}${owned().length+dungeon.dropSlots+kidoStoryReserve(dungeon)>playerLimits().box?'<p>BOXに'+(dungeon.dropSlots+kidoStoryReserve(dungeon))+'体分の空きが必要です。</p>':''}<div><button class="primary fire-depart-button" data-fire-depart ${ready?'':'disabled'}><img src="assets/ui/departure-button.webp" alt="出発" draggable="false"></button></div></section>${pickerOpen?fireSubleaderOptions(fireDeparture.subleaderFormId):''}${confirmOpen?'<section class="fire-subleader-confirm" role="alertdialog" aria-modal="true" aria-labelledby="fire-subleader-confirm-message"><strong id="fire-subleader-confirm-message">サブリーダーが選択されていません。<br>このまま潜入しますか？</strong><div class="row"><button type="button" data-fire-confirm-no-subleader="cancel">戻る</button><button type="button" class="primary" data-fire-confirm-no-subleader="proceed">このまま潜入</button></div></section>':''}`;main.scrollTop=0;
+ main.innerHTML=`<div class="row"${overlayOpen?' inert':''}><h2>潜入パーティー</h2><button data-fire-depart-cancel>${dungeon.starValeKey?'渓谷MAPへ戻る':dungeon.northKey?'祠MAPへ戻る':'戻る'}</button></div><section class="fire-depart-card"${overlayOpen?' inert':''}><small>${dungeon.kind==='training'?'TRAINING':'FIRE'} · ${dungeon.stages.length} STAGES</small><h3>${dungeon.name}</h3>${dungeon.id==='normal-kido-castle-upper'&&!normalCleared.has(dungeon.id)?'<p class="kido-fixed-notice">初回の王の間はストーリー編成で共闘。<br>ライ・ホムラ・ミオ・ハヤテ／サブリーダー：ビビ</p>':''}<p>必要スタミナ <b>${dungeon.staminaCost}</b>　所持 ${player.stamina}</p><label>使用するパーティー<select data-fire-party-select aria-label="潜入するパーティー">${partyBook.map((_,i)=>`<option value="${i}" ${index===i?'selected':''}>${partyName(i)}</option>`).join('')}</select></label><div class="fire-depart-members">${roster.map((id,i)=>{const u=id===null?null:units[id];return `<span class="creature"><span class="portrait" style="--attribute:${u?attrStyle[u.attr].color:'#5d7280'}">${u?art(u,'icon'):'＋'}</span><small>${i===0?'リーダー':'サブ'}</small><b>${u?u.name:'未編成'}</b></span>`}).join('')}<button class="creature" type="button" data-fire-subleader-open aria-label="サブリーダーを選択${subleader?'。現在は'+fireText(subleader.name):''}" aria-expanded="${!!fireDeparture.subleaderOpen}"><span class="portrait">${subleader?art(subleader,'icon'):'＋'}</span><small>サブリーダー</small><b>${subleader?fireText(subleader.name):'未選択'}</b></button></div><p>コスト ${totals.cost} / ${playerLimits().cost}　HP ${firePartyMaxHp(roster,subleader).toLocaleString()}</p>${leader?`<div class="fire-depart-leader"><b>${fireConfiguredLeaderSkill(leader).name}</b><p>${fireConfiguredLeaderSkill(leader).effect}</p></div>`:'<p>リーダーを設定してください。</p>'}${dungeon.kind==='training'?'<p>高防御の敵が出現。通常攻撃は各キャラ最低1ダメージ。</p>':''}<button data-fire-depart-edit>このパーティーを編成</button></section><section class="fire-depart-confirm"${overlayOpen?' inert':''}><h3>このパーティーで潜入しますか？</h3><p>出発するとスタミナを${dungeon.staminaCost}消費します。</p>${player.stamina<dungeon.staminaCost?'<p>スタミナが不足しています。 <button data-stamina-recover>回復する</button></p>':''}${totals.cost>playerLimits().cost?'<p>編成コストが上限を超えています。</p>':''}${owned().length+dungeon.dropSlots+kidoStoryReserve(dungeon)>playerLimits().box?'<p>BOXに'+(dungeon.dropSlots+kidoStoryReserve(dungeon))+'体分の空きが必要です。</p>':''}<div><button class="primary fire-depart-button" data-fire-depart ${ready?'':'disabled'}><img src="assets/ui/departure-button.webp" alt="出発" draggable="false"></button></div></section>${pickerOpen?fireSubleaderOptions(fireDeparture.subleaderFormId):''}${confirmOpen?'<section class="fire-subleader-confirm" role="alertdialog" aria-modal="true" aria-labelledby="fire-subleader-confirm-message"><strong id="fire-subleader-confirm-message">サブリーダーが選択されていません。<br>このまま潜入しますか？</strong><div class="row"><button type="button" data-fire-confirm-no-subleader="cancel">戻る</button><button type="button" class="primary" data-fire-confirm-no-subleader="proceed">このまま潜入</button></div></section>':''}`;main.scrollTop=0;
  if(overlayOpen)main.querySelector('.fire-subleader-picker button,.fire-subleader-confirm button')?.focus({preventScroll:true});
 }
 function fireEnemyStatus(enemy,turn,status){
@@ -9847,7 +9983,7 @@ root.addEventListener('click',e=>{const b=e.target.closest('[data-fire-confirm-n
  }else if(b.hasAttribute('data-fire-subleader-open')&&fireDeparture){fireDeparture.subleaderOpen=!fireDeparture.subleaderOpen;render()}else if(b.hasAttribute('data-fire-subleader')&&fireDeparture){const id=b.dataset.fireSubleader;fireDeparture.subleaderFormId=fireSubleaderCandidate(id)?id:null;fireDeparture.subleaderOpen=false;fireDeparture.signature=fireDepartureSignature(fireDeparture.index);render()}else if(b.hasAttribute('data-fire-start'))openFireDeparture(b.dataset.fireStart||undefined);else if(b.hasAttribute('data-fire-depart')){if(!b.disabled&&fireDeparture){
  if(fireDeparture.subleaderFormId)startFireIntro();
  else{fireDeparture.confirmWithoutSubleader=true;render()}
- }}else if(b.hasAttribute('data-fire-depart-cancel')){const dungeon=fireDungeon();questCategory=fireQuestCategory(dungeon.id);if(dungeon.kind==='training')trainingGroup=trainingGroupFor(dungeon).key;if(normalQuestDungeons.includes(dungeon))normalAreaOpen=normalAreaFor(dungeon.id)?.id??false;fireDeparture=null;state.page=dungeon.northKey?'north-map':'quest-list';render()}else if(b.hasAttribute('data-fire-depart-edit'))editFireParty();else if(b.hasAttribute('data-fire-party-return'))returnFromFireParty();else if(b.hasAttribute('data-fire-target')){const held=fireEnemyPress?.foe===b&&fireEnemyPress.opened;clearFireEnemyPress();if(!held)fireSelectTarget(Number(b.dataset.fireTarget))}else if(b.hasAttribute('data-fire-use-skill'))fireUseSkill(Number(b.dataset.fireUseSkill),b.hasAttribute('data-fire-overwrite-confirm'),b.dataset.fireConversion);else if(b.hasAttribute('data-fire-skill'))fireMenu('skill:'+b.dataset.fireSkill);else if(b.hasAttribute('data-fire-attack'))fireTestAttack();else if(b.hasAttribute('data-fire-next'))fireNextStage();else if(b.hasAttribute('data-fire-complete'))fireLeaveVictory(b);else if(b.hasAttribute('data-fire-abandon'))abandonFireIntro();else if(b.hasAttribute('data-fire-leave'))leaveFailedFireIntro();else if(b.hasAttribute('data-fire-continue'))fireContinue(b.dataset.fireContinue==='yes');else if(b.hasAttribute('data-fire-menu-close')){closeFireMenu();if(fireBattle)render()}else fireMenu(b.dataset.fireMenu)},true);
+ }}else if(b.hasAttribute('data-fire-depart-cancel')){const dungeon=fireDungeon();questCategory=fireQuestCategory(dungeon.id);if(dungeon.kind==='training')trainingGroup=trainingGroupFor(dungeon).key;if(normalQuestDungeons.includes(dungeon))normalAreaOpen=normalAreaFor(dungeon.id)?.id??false;fireDeparture=null;state.page=dungeon.starValeKey?'star-vale':dungeon.northKey?'north-map':'quest-list';render()}else if(b.hasAttribute('data-fire-depart-edit'))editFireParty();else if(b.hasAttribute('data-fire-party-return'))returnFromFireParty();else if(b.hasAttribute('data-fire-target')){const held=fireEnemyPress?.foe===b&&fireEnemyPress.opened;clearFireEnemyPress();if(!held)fireSelectTarget(Number(b.dataset.fireTarget))}else if(b.hasAttribute('data-fire-use-skill'))fireUseSkill(Number(b.dataset.fireUseSkill),b.hasAttribute('data-fire-overwrite-confirm'),b.dataset.fireConversion);else if(b.hasAttribute('data-fire-skill'))fireMenu('skill:'+b.dataset.fireSkill);else if(b.hasAttribute('data-fire-attack'))fireTestAttack();else if(b.hasAttribute('data-fire-next'))fireNextStage();else if(b.hasAttribute('data-fire-complete'))fireLeaveVictory(b);else if(b.hasAttribute('data-fire-abandon'))abandonFireIntro();else if(b.hasAttribute('data-fire-leave'))leaveFailedFireIntro();else if(b.hasAttribute('data-fire-continue'))fireContinue(b.dataset.fireContinue==='yes');else if(b.hasAttribute('data-fire-menu-close')){closeFireMenu();if(fireBattle)render()}else fireMenu(b.dataset.fireMenu)},true);
 function persistGrowth(){syncPartyBook();rememberCharacters();observeMaxCharacters();refreshMissions(true);try{localStorage.setItem('monster-review-growth-v1',JSON.stringify({inventory,player,ufoResearch,fireBattle:fireBattle?.tutorial?null:fireBattle,tutorialProgress,normalStoryCleared:[...normalStoryCleared],trainingCleared:[...trainingCleared],normalCleared:[...normalCleared],visitedDungeons:[...visitedDungeons],clearedRaids:[...clearedRaids],boxExpansion:purchasedBoxSlots,questResult,gachaPresentation,missions:missionData,activeParty,partyPresets:partyBook.map(p=>p.map(i=>i===null?null:units[i].id)),discoveredCharacters:[...discoveredCharacters],units:units.map(u=>({id:u.id,templateId:u.templateId,level:u.level,exp:u.exp,lock:u.lock,consumed:!!u.consumed,formId:u.formId,skillLevel:u.skillLevel,unlockLevel:unlockLevel(u)}))}))}catch{toast('保存できませんでした。この画面内では操作できます')}}
 function applyForm(u,id){const form=evolutionForms.get(id);if(!form)return;for(const key of ['name','attr','rarity','maxLevel','assetKey','tags','series','category','stage','placement','releaseSeries','acquisitionType'])u[key]=structuredClone(form[key]);u.formId=id}
 const initialCharacterRoster=structuredClone(units.filter(u=>u.id==='monster-starter-rai-light'));

@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "source_sha256": "1eac79ddd3f3593c5ead0bd146d185622a86bdf6f574307126aecb36052b0ac9",
-  "asset_count": 908,
-  "asset_bytes": 262635671,
+  "source_sha256": "52762b1fc3f79f336c4b357da9c064d17687e923042142793fc5fdd72c3cff6c",
+  "asset_count": 912,
+  "asset_bytes": 264574033,
   "public_url": "https://akihiro-hourai.github.io/kidou-launcher/",
   "assets": [
     "assets/additions-20261102/monster-6768872c4c6e-full.webp",
@@ -802,6 +802,10 @@
     "assets/soleil/awakened-icon.webp",
     "assets/soleil/base-full.webp",
     "assets/soleil/base-icon.webp",
+    "assets/star-vale/asterion-full-v1.webp",
+    "assets/star-vale/asterion-icon-v1.webp",
+    "assets/star-vale/map-v1.webp",
+    "assets/star-vale/observatory-v1.webp",
     "assets/super-king-20261030/super-king-full.webp",
     "assets/super-king-20261030/super-king-icon.webp",
     "assets/ui/banner-event.webp",
