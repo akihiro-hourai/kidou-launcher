@@ -3538,7 +3538,7 @@ function openKidoReplay(){
 root.addEventListener('click',event=>{const button=event.target.closest('[data-north-node],[data-kido-replay],[data-kido-enemies]');if(!button)return;event.stopImmediatePropagation();if(button.hasAttribute('data-kido-enemies'))openKidoEnemies();else if(button.hasAttribute('data-kido-replay'))openKidoReplay();else northOpenNode(button.dataset.northNode);},true);
 
 // Story companion only: no roster entry, gacha pool, drops or evolution rewards yet.
-const goodBillyAssets={full:'assets/good-billy/good-billy-full-v2.webp',icon:'assets/good-billy/good-billy-icon-v1.webp'};
+const goodBillyAssets={full:'assets/good-billy/good-billy-full-v3.webp',icon:'assets/good-billy/good-billy-icon-v1.webp'};
 const goodBillySceneKey='good-billy-meeting';
 const goodBillyLines=[
  {text:'北の森へ向かう道。ビビの荷物から、小さな放電音が聞こえた。'},
